@@ -1,9 +1,0 @@
-{
-  "name": "Vada Pav Machine",
-  "short_name": "Vada Pav",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fff7ed",
-  "theme_color": "#ea580c",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
-}
