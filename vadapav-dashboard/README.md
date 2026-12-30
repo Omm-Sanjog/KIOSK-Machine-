@@ -1,46 +1,23 @@
-# Vada Pav Machine: Bluetooth ordering dashboard
-
 ```
-   phone (Chrome / Bluefy)                         machine
-  +----------------------+     Bluetooth LE     +-------------+
-  |  vercel.app page     | <------------------> |   ESP32     |
-  |  [ Order now ]       |  write  O,1,1,1      |  turntable  |
-  |  ██████░░░ 60%       |  notify {"s":1,..}   |  servos     |
-  +----------------------+                      +-------------+
+   ___          _              ___                _     _                         _
+  / _ \ _ __ __| | ___ _ __   |   \ __ _ ___| |__ | |__  ___  __ _ _ __ __| |
+ | | | | '__/ _` |/ _ \ '__|  | |) / _` (_-<| '_ \| '_ \/ _ \/ _` | '__/ _` |
+ | |_| | | | (_| |  __/ |     |___/\__,_/__/|_.__/|_.__/\___/\__,_|_|  \__,_|
+  \___/|_|  \__,_|\___|_|          Vada Pav Machine · Web Bluetooth
 ```
+Static site (no build step). Deploy by pushing this folder to your GitHub repo — Vercel redeploys automatically and the URL / QR code stay the same.
 
-This is a static site with no build step and no server: `index.html`, `style.css` and `app.js`. The phone talks straight to the ESP32 using **Web Bluetooth**.
+- **After connecting:** the **Check home position** screen opens every time — Find home, nudge ±2.5°, *Set this as home*, then *Home is correct — continue*. (Also reachable later via **🏠 Adjust home position** under the order page.)
+- **Customers:** Connect → choose chutneys → Order now → pick up.
+- Every button shows the machine's reply as a pop-up (done / busy / locked / error).
+- **Owner:** after connecting, tap **⚙️ Machine settings** at the bottom, enter the PIN (firmware `ADMIN_PIN`).
+  - Live position, Home, Jog ±2.5°, Go to angle, Stop
+  - Station positions: **Go** / **Set here** for each station, or type angles
+  - Test parts: droppers, pumps, gate, full test order
+  - All settings (timings, servo angles, speed, encoder, light, relay logic) → **Apply & save**
 
-## Deploy to Vercel
-**Option A: GitHub (recommended)**
-1. Push this folder to a GitHub repo, for example `vadapav-dashboard`.
-2. On vercel.com: **Add New → Project → Import** the repo.
-   - Framework preset: **Other**.
-   - Build command: none. Output directory: `.` (root).
-3. Click **Deploy**. You get `https://<name>.vercel.app`, and HTTPS is required for Web Bluetooth.
+Browsers: Chrome on Android / laptop. iPhone needs the **Bluefy** browser.
 
-**Option B: CLI**
-```bash
-npm i -g vercel
-cd vadapav-dashboard
-vercel --prod
-```
-
-## Which phones work
-| Device | Browser |
-|---|---|
-| Android | **Chrome** ✅ |
-| iPhone / iPad | Safari and Chrome on iOS ❌ (Apple blocks Web Bluetooth). Use the free **Bluefy** browser app ✅ |
-| Windows / Mac / ChromeOS | Chrome or Edge ✅ |
-
-## Bluetooth protocol
-Keep these in sync with the firmware.
-
-| UUID | Type | Data |
-|---|---|---|
-| `6e7a0001-5a1e-4c2b-9b7d-7661646170a1` | service | |
-| `6e7a0002-…` | write | `O,<sweet>,<hot>,<topPav>` order (e.g. `O,1,0,1`) · `S` stop · `P` picked up (close door) · `C` clear error |
-| `6e7a0003-…` | read + notify | `{"s":1,"p":45,"t":"Pumping SWEET","n":12,"w":"111","e":""}` |
-
-`s` (state): 0 = ready · 1 = making · 2 = pick up now · 3 = error · 4 = starting.
-`p` = progress %, `t` = step text, `n` = orders served, `w` = recipe of the current order, `e` = error text.
+### Deploying from this repo
+In Vercel → Project → Settings → **Root Directory** = `dashboard`. (If you keep the dashboard in its
+own repo, just copy these files there.) The live URL and the QR posters don't change.
