@@ -36,6 +36,25 @@
       <p class="hint">Pick <b>VadaPav-Machine</b> from the list.</p>
     </section>
 
+    <!-- 2b. home check (every connection) -->
+    <section id="vHome" class="card hidden">
+      <h2>🏠 Check home position</h2>
+      <p class="muted left">Before taking orders, make sure the turntable is resting at the right home spot. Press <b>Find home</b>, nudge it if needed, then <b>Set this as home</b>.</p>
+      <div class="live">
+        <div><small>Position</small><b id="hvPos">–</b></div>
+        <div><small>Status</small><b id="hvState">–</b></div>
+        <div><small>Home saved at</small><b id="hvHome">–</b></div>
+      </div>
+      <button class="primary big hc" data-cmd="HOME">🏠 Find home</button>
+      <div class="grid3">
+        <button class="tool hc" data-cmd="JOG,-1">◀ −2.5°</button>
+        <button class="tool hc" data-cmd="JOG,1">+2.5° ▶</button>
+        <button class="tool okb hc" data-cmd="TEACH,home">✔ Set this as home</button>
+      </div>
+      <button class="chip danger wide hc" data-cmd="S">■ Stop</button>
+      <button id="btnHomeOk" class="primary big okfill">Home is correct — continue ➜</button>
+    </section>
+
     <!-- 3. order -->
     <section id="vOrder" class="card hidden">
       <h2>Build your vada pav</h2>
@@ -77,6 +96,79 @@
       <button id="btnClear" class="primary">OK, try again</button>
     </section>
 
+    <!-- 8. admin PIN -->
+    <section id="vPin" class="card hidden">
+      <h2>⚙️ Machine settings</h2>
+      <p>For the machine owner. Enter the admin PIN to calibrate and change settings.</p>
+      <input id="pinInput" class="field" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <button id="btnPin" class="primary big">Unlock</button>
+      <button id="btnPinBack" class="ghost">Back</button>
+    </section>
+
+    <!-- 9. settings / calibration -->
+    <section id="vSettings" class="hidden">
+      <div class="card">
+        <div class="row between"><h2>⚙️ Machine settings</h2><button id="btnSetBack" class="chip">Close</button></div>
+        <div class="live">
+          <div><small>Position</small><b id="lvPos">–</b></div>
+          <div><small>Status</small><b id="lvState">–</b></div>
+          <div><small>Gate</small><b id="lvGate">–</b></div>
+        </div>
+        <p id="cfgWarn" class="warn hidden">Settings channel not found. Flash <b>VadaPavMachine_FINAL</b> to the ESP32. On iPhone (Bluefy), forget the device in Bluefy and connect again.</p>
+        <div class="grid3">
+          <button class="tool" data-cmd="HOME">🏠 Home</button>
+          <button class="tool" data-cmd="JOG,-1">◀ Jog −2.5°</button>
+          <button class="tool" data-cmd="JOG,1">Jog +2.5° ▶</button>
+        </div>
+        <div class="row">
+          <input id="goDeg" class="field small" type="number" step="2.5" min="0" max="357.5" placeholder="Angle °">
+          <button id="btnGo" class="chip">Go to angle</button>
+          <button class="chip danger" data-cmd="S">■ Stop</button>
+        </div>
+      </div>
+
+      <div class="card adjust">
+        <h3>🏠 Adjust home position</h3>
+        <p class="muted left">If the table doesn't rest in the right place at home: press <b>Home</b>, nudge it with the jog buttons until it's right, then press <b>Set this as home</b>. The other stations don't move.</p>
+        <div class="grid3">
+          <button class="tool" data-cmd="JOG,-1">◀ −2.5°</button>
+          <button class="tool" data-cmd="JOG,1">+2.5° ▶</button>
+          <button class="tool okb" data-cmd="TEACH,home">✔ Set this as home</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Station positions</h3>
+        <p class="muted left">Move the turntable until the cup is right under a station (Go / Jog), then press <b>Set here</b>. Or type an angle and press <b>Apply &amp; save</b> below.</p>
+        <div id="stations"></div>
+      </div>
+
+      <div class="card">
+        <h3>Test parts</h3>
+        <div class="grid3">
+          <button class="tool" data-cmd="DROP,pav">Drop pav</button>
+          <button class="tool" data-cmd="DROP,vada">Drop vada</button>
+          <button class="tool" data-cmd="PUMP,sweet">Sweet pump</button>
+          <button class="tool" data-cmd="PUMP,hot">Hot pump</button>
+          <button class="tool" data-cmd="GATE,1">Gate open</button>
+          <button class="tool" data-cmd="GATE,0">Gate close</button>
+        </div>
+        <button class="primary big" data-cmd="TEST">▶ Run a full test order</button>
+      </div>
+
+      <div class="card">
+        <h3>All settings</h3>
+        <div id="params"></div>
+        <button id="btnApply" class="primary big">Apply &amp; save to machine</button>
+        <div class="row">
+          <button id="btnReload" class="chip">Reload from machine</button>
+          <button id="btnDefaults" class="chip danger">Restore defaults</button>
+        </div>
+      </div>
+    </section>
+
+    <button id="btnHomeCheck" class="link-btn hidden">🏠 Adjust home position</button>
+    <button id="btnAdmin" class="link-btn hidden">⚙️ Machine settings</button>
     <button id="btnDisconnect" class="link-btn hidden">Disconnect</button>
   </main>
 
